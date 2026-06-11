@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers 静的アセット配信の設定
+  // ビルド: npm run build → dist/ を配信
+  "name": "election-history",
+  "compatibility_date": "2026-06-12",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
