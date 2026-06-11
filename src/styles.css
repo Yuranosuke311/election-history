@@ -1,0 +1,573 @@
+/* ───────────────────────────────────────────────
+   日本選挙史 — 公文書アーカイブ × 和モダン
+   生成りの紙地・墨・朱。明朝の見出しとゴシックの本文。
+   ─────────────────────────────────────────────── */
+
+:root {
+  --paper: #f3ecdd;
+  --paper-deep: #eae1cc;
+  --ink: #211d18;
+  --ink-soft: #5a5044;
+  --vermilion: #c73e2e;
+  --indigo: #2a4a6b;
+  --line: rgba(33, 29, 24, 0.18);
+  --font-display: "Shippori Mincho B1", serif;
+  --font-body: "Zen Kaku Gothic New", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(199, 62, 46, 0.06), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 2px, rgba(33, 29, 24, 0.013) 2px 4px),
+    repeating-linear-gradient(90deg, transparent 0 2px, rgba(33, 29, 24, 0.013) 2px 4px),
+    linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+
+/* ── 題字 ── */
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-bottom: 20px;
+  border-bottom: 3px double var(--ink);
+}
+
+.seal {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--paper);
+  background: var(--vermilion);
+  border-radius: 10px;
+  transform: rotate(-4deg);
+  box-shadow: 3px 4px 0 rgba(33, 29, 24, 0.25);
+  animation: seal-press 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes seal-press {
+  from {
+    transform: rotate(-12deg) scale(1.6);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-4deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.masthead h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: 800;
+  letter-spacing: 0.34em;
+  line-height: 1;
+}
+
+.masthead-sub {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+}
+
+.chamber-tabs {
+  margin-left: auto;
+  display: flex;
+  border: 1.5px solid var(--ink);
+}
+
+.tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tab + .tab {
+  border-left: 1.5px solid var(--ink);
+}
+
+.tab.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ── 院の注記 ── */
+.chamber-note {
+  margin-top: 16px;
+  padding: 12px 16px;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+  background: rgba(42, 74, 107, 0.07);
+  border-left: 4px solid var(--indigo);
+}
+
+.chamber-note strong {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--indigo);
+  margin-bottom: 2px;
+}
+
+.chamber-note b {
+  color: var(--ink);
+}
+
+.diet-note {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* ── 年表 ── */
+.timeline {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 20px 4px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-soft) transparent;
+}
+
+.tl-card {
+  appearance: none;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 92px;
+  padding: 10px 12px 12px;
+  background: rgba(255, 252, 243, 0.6);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--era, var(--ink));
+  cursor: pointer;
+  font-family: var(--font-body);
+  color: var(--ink);
+  transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+}
+
+.tl-card:hover {
+  transform: translateY(-3px);
+  background: #fffcf3;
+  box-shadow: 0 6px 14px rgba(33, 29, 24, 0.12);
+}
+
+.tl-card.is-selected {
+  background: #fffcf3;
+  border-color: var(--vermilion);
+  border-top-color: var(--era);
+  box-shadow: 0 0 0 1.5px var(--vermilion), 4px 5px 0 rgba(199, 62, 46, 0.18);
+}
+
+.tl-era {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.tl-year {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.tl-no {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.tl-winner {
+  width: 100%;
+  height: 5px;
+  margin-top: 5px;
+  border-radius: 2px;
+}
+
+/* ── 本体 ── */
+.stage {
+  position: relative;
+  margin-top: 8px;
+}
+
+.detail {
+  background: rgba(255, 252, 243, 0.72);
+  border: 1px solid var(--line);
+  padding: 28px 30px 22px;
+  box-shadow: 0 10px 30px rgba(33, 29, 24, 0.08);
+  animation: rise 0.45s ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.era-stamp {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--era);
+  border: 1.5px solid var(--era);
+  padding: 3px 10px;
+  border-radius: 3px;
+  transform: rotate(-2deg);
+}
+
+.detail-title h2 {
+  margin: 10px 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3.2vw, 32px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.detail-date {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  letter-spacing: 0.1em;
+}
+
+.turnout {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: baseline;
+  min-width: 220px;
+}
+
+.turnout-num {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--vermilion);
+}
+
+.turnout-num small {
+  font-size: 22px;
+}
+
+.turnout-label {
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: var(--ink-soft);
+}
+
+.turnout-bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  margin-top: 10px;
+  background: rgba(33, 29, 24, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.turnout-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--vermilion), #e0744a);
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+/* ── 基本情報 ── */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.fact {
+  padding: 14px 16px 14px 0;
+}
+
+.fact + .fact {
+  border-left: 1px dashed var(--line);
+  padding-left: 16px;
+}
+
+.fact dt {
+  font-size: 11.5px;
+  letter-spacing: 0.24em;
+  color: var(--vermilion);
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.fact dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ── 議席チャート ── */
+.seatchart {
+  padding-top: 22px;
+}
+
+.seatchart svg {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.seat-dot {
+  cursor: pointer;
+  transition: opacity 0.25s;
+}
+
+.seat-dot:hover {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.seat-total {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 800;
+  fill: var(--ink);
+}
+
+.seat-total-label {
+  font-size: 13px;
+  letter-spacing: 0.4em;
+  fill: var(--ink-soft);
+}
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 18px 0 4px;
+  padding: 0;
+}
+
+.legend-item {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: rgba(255, 252, 243, 0.8);
+  padding: 6px 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 999px;
+  transition: box-shadow 0.18s, transform 0.18s;
+}
+
+.legend-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(33, 29, 24, 0.14);
+}
+
+.legend-item.is-selected {
+  border-color: var(--vermilion);
+  box-shadow: 0 0 0 1.5px var(--vermilion);
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.swatch-lg {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+}
+
+.legend-count {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.legend-hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 0.12em;
+  margin: 10px 0 0;
+}
+
+/* ── 政党パネル ── */
+.party-panel {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: min(360px, calc(100vw - 44px));
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #fffcf3;
+  border: 1.5px solid var(--ink);
+  box-shadow: 8px 9px 0 rgba(33, 29, 24, 0.2);
+  padding: 20px 22px;
+  z-index: 50;
+  animation: rise 0.3s ease both;
+}
+
+.panel-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  appearance: none;
+  border: none;
+  background: none;
+  font-size: 22px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.panel-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.panel-stats {
+  display: flex;
+  gap: 28px;
+  margin: 16px 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-stats em {
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--vermilion);
+  display: block;
+  line-height: 1.1;
+}
+
+.panel-stats span {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+}
+
+.party-panel h4 {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.3em;
+  color: var(--vermilion);
+}
+
+.winner-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.winner-list li {
+  padding: 7px 2px;
+  border-bottom: 1px dashed var(--line);
+  font-size: 14px;
+}
+
+.panel-note {
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.8;
+  margin: 12px 0 0;
+}
+
+/* ── 奥付 ── */
+.colophon {
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 3px double var(--ink);
+}
+
+.colophon p {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 720px) {
+  .masthead {
+    flex-wrap: wrap;
+  }
+  .chamber-tabs {
+    margin-left: 0;
+    width: 100%;
+  }
+  .tab {
+    flex: 1;
+  }
+  .detail {
+    padding: 20px 18px;
+  }
+}
